@@ -4,17 +4,84 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8d35d3">
-  <meta name="description" content="QuizParty, un joc de preguntes d'estil retro pixel.">
+  <meta
+    name="description"
+    content="QuizParty, un joc de preguntes d'estil retro pixel."
+  >
+
   <title>QuizParty — Demostra quant saps!</title>
+
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/partida.css">
 </head>
 
 <body>
+  <!-- Icones compartides -->
+  <svg
+    class="icon-definitions"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <symbol id="ui-back" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          d="M6 0h4v2H8v2H6v2h10v4H6v2h2v2h2v2H6v-2H4v-2H2v-2H0V6h2V4h2V2h2z"
+        />
+      </symbol>
+
+      <symbol id="ui-gear" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          d="M6 0h4v2h2V0h2v2h2v4h-2v4h2v4h-2v2h-2v-2h-2v2H6v-2H4v2H2v-2H0v-4h2V6H0V2h2V0h2v2h2z"
+        />
+        <path
+          fill="#f9efff"
+          d="M6 4h4v2h2v4h-2v2H6v-2H4V6h2z"
+        />
+        <path fill="currentColor" d="M6 6h4v4H6z"/>
+      </symbol>
+
+      <symbol id="ui-user" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          d="M4 0h8v2h2v6h-2v2h-2v2h4v2h2v2H0v-2h2v-2h4v-2H4V8H2V2h2z"
+        />
+      </symbol>
+
+      <symbol id="ui-forward" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          d="M2 0h4v2h2v2h2v2h2v4h-2v2H8v2H6v2H2v-4h2v-2h2V6H4V4H2z"
+        />
+      </symbol>
+
+      <symbol id="ui-spark" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          d="M6 0h4v4h2v2h4v4h-4v2h-2v4H6v-4H4v-2H0V6h4V4h2z"
+        />
+      </symbol>
+
+      <symbol id="ui-play" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          d="M2 0h2v2h2v2h2v2h2v2h2v2h-2v2H8v2H6v2H2z"
+        />
+      </symbol>
+    </defs>
+  </svg>
+
   <main class="game-window" aria-label="QuizParty">
+    <!-- Barra superior de la finestra -->
     <div class="window-bar" aria-hidden="true">
       <div class="window-dots">
-        <i></i><i></i><i></i>
+        <i></i>
+        <i></i>
+        <i></i>
       </div>
+
       <div class="bar-shine"></div>
     </div>
 
@@ -34,11 +101,15 @@
           aria-label="Torna a l'inici"
         >
           <svg class="ui-icon" aria-hidden="true">
-            <use href="assets/ui-icons.svg#ui-back"></use>
+            <use href="#ui-back"></use>
           </svg>
         </button>
 
-        <a class="brand" href="#home" aria-label="QuizParty, inici">
+        <a
+          class="brand"
+          href="#home"
+          aria-label="QuizParty, inici"
+        >
           <span class="sprite brain" aria-hidden="true"></span>
           <span class="logo-text">Quiz<b>Party</b></span>
         </a>
@@ -52,7 +123,7 @@
           aria-expanded="false"
         >
           <svg class="ui-icon" aria-hidden="true">
-            <use href="assets/ui-icons.svg#ui-gear"></use>
+            <use href="#ui-gear"></use>
           </svg>
         </button>
 
@@ -62,12 +133,17 @@
           aria-label="Menú del joc"
           hidden
         >
-          <button type="button" data-screen="home">Inici</button>
-          <button type="button" data-screen="categories">Categories</button>
+          <button type="button" data-screen="home">
+            Inici
+          </button>
+
+          <button type="button" data-screen="categories">
+            Categories
+          </button>
         </nav>
       </header>
 
-      <!-- Pantalla 1: inici -->
+      <!-- PANTALLA 1: INICI -->
       <section
         id="home"
         class="screen home-screen"
@@ -75,31 +151,44 @@
       >
         <div class="home-content">
           <div class="title-wrap">
-            <span class="sprite brain hero-brain" aria-hidden="true"></span>
+            <span
+              class="sprite brain hero-brain"
+              aria-hidden="true"
+            ></span>
 
-            <span class="spark left-spark" aria-hidden="true">
+            <span
+              class="spark left-spark"
+              aria-hidden="true"
+            >
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-spark"></use>
+                <use href="#ui-spark"></use>
               </svg>
             </span>
 
-            <span class="spark right-spark" aria-hidden="true">
+            <span
+              class="spark right-spark"
+              aria-hidden="true"
+            >
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-spark"></use>
+                <use href="#ui-spark"></use>
               </svg>
             </span>
 
             <div class="title-plaque">
-              <h1 id="home-title">Demostra<br>quant saps!</h1>
+              <h1 id="home-title">
+                Demostra<br>quant saps!
+              </h1>
             </div>
           </div>
 
           <div class="name-input pixel-panel">
-            <label class="sr-only" for="player-name">El teu nom</label>
+            <label class="sr-only" for="player-name">
+              El teu nom
+            </label>
 
             <span class="person-icon" aria-hidden="true">
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-user"></use>
+                <use href="#ui-user"></use>
               </svg>
             </span>
 
@@ -120,85 +209,291 @@
             data-screen="categories"
           >
             <span>COMENÇA!</span>
+
             <span class="start-arrow" aria-hidden="true">
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-play"></use>
+                <use href="#ui-play"></use>
               </svg>
             </span>
           </button>
         </div>
 
-        <span class="sprite hero scene-character" aria-hidden="true"></span>
+        <span
+          class="sprite hero scene-character"
+          aria-hidden="true"
+        ></span>
       </section>
 
-      <!-- Pantalla 2: categories -->
+      <!-- PANTALLA 2: CATEGORIES -->
       <section
         id="categories"
         class="screen categories-screen"
         aria-labelledby="categories-title"
         hidden
       >
-        <h1 class="ribbon" id="categories-title">Tria una categoria</h1>
+        <h1 class="ribbon" id="categories-title">
+          Tria una categoria
+        </h1>
 
         <div class="category-grid">
-          <button type="button" class="category geography" data-category="geografia">
+          <button
+            type="button"
+            class="category geography"
+            data-category="geografia"
+          >
             <span class="sprite globe" aria-hidden="true"></span>
+
             <strong>Geografia</strong>
+
             <span class="category-arrow" aria-hidden="true">
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-forward"></use>
+                <use href="#ui-forward"></use>
               </svg>
             </span>
           </button>
 
-          <button type="button" class="category science" data-category="ciencia">
+          <button
+            type="button"
+            class="category science"
+            data-category="ciencia"
+          >
             <span class="sprite flask" aria-hidden="true"></span>
+
             <strong>Ciència</strong>
+
             <span class="category-arrow" aria-hidden="true">
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-forward"></use>
+                <use href="#ui-forward"></use>
               </svg>
             </span>
           </button>
 
-          <button type="button" class="category videogames" data-category="videojocs">
-            <span class="sprite controller" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="category videogames"
+            data-category="videojocs"
+          >
+            <span
+              class="sprite controller"
+              aria-hidden="true"
+            ></span>
+
             <strong>Videojocs</strong>
+
             <span class="category-arrow" aria-hidden="true">
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-forward"></use>
+                <use href="#ui-forward"></use>
               </svg>
             </span>
           </button>
 
-          <button type="button" class="category sports" data-category="esports">
+          <button
+            type="button"
+            class="category sports"
+            data-category="esports"
+          >
             <span class="sprite ball" aria-hidden="true"></span>
+
             <strong>Esports</strong>
+
             <span class="category-arrow" aria-hidden="true">
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-forward"></use>
+                <use href="#ui-forward"></use>
               </svg>
             </span>
           </button>
 
-          <button type="button" class="category history" data-category="historia">
+          <button
+            type="button"
+            class="category history"
+            data-category="historia"
+          >
             <span class="sprite column" aria-hidden="true"></span>
+
             <strong>Història</strong>
+
             <span class="category-arrow" aria-hidden="true">
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-forward"></use>
+                <use href="#ui-forward"></use>
               </svg>
             </span>
           </button>
 
-          <button type="button" class="category culture" data-category="cultura">
+          <button
+            type="button"
+            class="category culture"
+            data-category="cultura"
+          >
             <span class="sprite book" aria-hidden="true"></span>
-            <strong>Cultura<br class="desktop-only"> general</strong>
+
+            <strong>
+              Cultura<br class="desktop-only"> general
+            </strong>
+
             <span class="category-arrow" aria-hidden="true">
               <svg class="ui-icon">
-                <use href="assets/ui-icons.svg#ui-forward"></use>
+                <use href="#ui-forward"></use>
               </svg>
             </span>
+          </button>
+        </div>
+
+        <p
+          id="category-message"
+          class="category-message"
+          role="status"
+        ></p>
+      </section>
+
+      <!-- PANTALLA 3: PREGUNTES -->
+      <!-- Compartida per les sis categories -->
+      <section
+        id="question"
+        class="screen question-screen"
+        aria-labelledby="question-title"
+        hidden
+      >
+        <div class="round-nav">
+          <button
+            type="button"
+            class="pixel-button secondary"
+            data-screen="categories"
+          >
+            <span class="button-icon" aria-hidden="true">
+              <svg class="ui-icon">
+                <use href="#ui-back"></use>
+              </svg>
+            </span>
+
+            Categories
+          </button>
+
+          <p id="round-player"></p>
+        </div>
+
+        <div class="question-hud">
+          <div class="round-category pixel-panel">
+            <span
+              id="category-sprite"
+              class="sprite"
+              aria-hidden="true"
+            ></span>
+
+            <span id="question-category"></span>
+          </div>
+
+          <p
+            id="question-count"
+            class="question-count pixel-panel"
+          ></p>
+        </div>
+
+        <progress
+          id="question-progress"
+          class="round-progress"
+          value="0"
+          max="10"
+          aria-label="Preguntes respostes"
+        ></progress>
+
+        <div
+          id="question-content"
+          class="question-card pixel-panel"
+        >
+          <h1 id="question-title" tabindex="-1"></h1>
+        </div>
+
+        <fieldset
+          id="question-options"
+          class="answers"
+          aria-describedby="answer-hint"
+        >
+          <legend class="sr-only">
+            Tria una resposta
+          </legend>
+        </fieldset>
+
+        <p
+          id="answer-hint"
+          class="selection-hint"
+          role="status"
+        ></p>
+
+        <div class="question-actions">
+          <button
+            id="previous-question"
+            type="button"
+            class="pixel-button secondary"
+            disabled
+          >
+            Anterior
+          </button>
+
+          <button
+            id="next-question"
+            type="button"
+            class="pixel-button primary"
+            disabled
+          >
+            Següent
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA 4: FINAL DE PARTIDA -->
+      <section
+        id="results"
+        class="screen results-screen"
+        aria-labelledby="results-title"
+        hidden
+      >
+        <div class="result-trophy" aria-hidden="true">
+          <span class="sprite star"></span>
+          <span class="sprite trophy"></span>
+          <span class="sprite star"></span>
+        </div>
+
+        <h1
+          id="results-title"
+          class="ribbon"
+          tabindex="-1"
+        >
+          Partida completada!
+        </h1>
+
+        <div class="completion-card pixel-panel">
+          <p id="completion-player"></p>
+
+          <p id="completion-detail"></p>
+
+          <p class="completion-message">
+            Gràcies per jugar a QuizParty!
+          </p>
+        </div>
+
+        <div class="result-actions">
+          <button
+            id="replay-game"
+            type="button"
+            class="pixel-button primary"
+          >
+            Torna a jugar
+          </button>
+
+          <button
+            type="button"
+            class="pixel-button secondary"
+            data-screen="categories"
+          >
+            Una altra categoria
+          </button>
+
+          <button
+            type="button"
+            class="pixel-button secondary"
+            data-screen="home"
+          >
+            Torna a l'inici
           </button>
         </div>
       </section>
@@ -213,42 +508,10 @@
     </div>
   </main>
 
-  <!-- Només canvia entre les dues pantalles; no conté lògica del qüestionari. -->
-  <script>
-    const screens = {
-      home: document.getElementById("home"),
-      categories: document.getElementById("categories")
-    };
-
-    const gameBody = document.querySelector(".game-body");
-    const menu = document.getElementById("screen-menu");
-    const menuToggle = document.getElementById("menu-toggle");
-
-    function showScreen(name) {
-      if (!screens[name]) return;
-
-      for (const [screenName, section] of Object.entries(screens)) {
-        section.hidden = screenName !== name;
-      }
-
-      gameBody.dataset.view = name;
-      menu.hidden = true;
-      menuToggle.setAttribute("aria-expanded", "false");
-    }
-
-    document.querySelectorAll("[data-screen]").forEach((button) => {
-      button.addEventListener("click", () => showScreen(button.dataset.screen));
-    });
-
-    document.querySelector(".brand").addEventListener("click", (event) => {
-      event.preventDefault();
-      showScreen("home");
-    });
-
-    menuToggle.addEventListener("click", () => {
-      menu.hidden = !menu.hidden;
-      menuToggle.setAttribute("aria-expanded", String(!menu.hidden));
-    });
-  </script>
+  <!-- Preguntes i funcionament del joc -->
+  <script src="js/preguntes.js"></script>
+  <script src="js/acces.js"></script>
+  <script src="js/categories.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
