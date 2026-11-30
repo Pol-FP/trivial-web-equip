@@ -1,0 +1,430 @@
+/* Pantalles de preguntes i final de partida */
+
+.game-window:has(#question:not([hidden])),
+.game-window:has(#results:not([hidden])) {
+  aspect-ratio: auto;
+  min-height: min(820px, calc(100svh - 72px));
+}
+
+.game-body:has(#question:not([hidden])),
+.game-body:has(#results:not([hidden])) {
+  flex: 1 0 auto;
+  min-height: 0;
+  padding-bottom: 6cqw;
+}
+
+#question,
+#results {
+  flex: 1 0 auto;
+  min-width: 0;
+  padding-top: 1.6cqw;
+}
+
+/* Navegació superior */
+
+.round-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 1.8cqw;
+}
+
+.round-nav .pixel-button {
+  min-height: 44px;
+  padding: 10px 22px 13px;
+  font-size: clamp(20px, 2cqw, 28px);
+  --cut: 10px;
+}
+
+#round-player {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-size: clamp(19px, 2cqw, 28px);
+}
+
+/* Categoria i número de pregunta */
+
+#question .question-hud {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.round-category {
+  --cut: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 18px 8px 9px;
+  font-size: clamp(22px, 2.6cqw, 36px);
+  line-height: 1;
+}
+
+.round-category .sprite {
+  width: clamp(36px, 4cqw, 54px);
+  height: clamp(36px, 4cqw, 54px);
+}
+
+#question-count {
+  --cut: 10px;
+  flex-shrink: 0;
+  padding: 11px 18px 13px;
+  font-size: clamp(20px, 2.2cqw, 30px);
+  line-height: 1;
+}
+
+/* Barra de preguntes respostes */
+
+.round-progress {
+  display: block;
+  width: 100%;
+  height: 15px;
+  margin: 0;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: var(--lavender);
+  color: var(--purple);
+  appearance: none;
+}
+
+.round-progress::-webkit-progress-bar {
+  background: var(--lavender);
+}
+
+.round-progress::-webkit-progress-value {
+  background: var(--purple);
+  box-shadow: inset 0 3px #c283fa;
+}
+
+.round-progress::-moz-progress-bar {
+  background: var(--purple);
+  box-shadow: inset 0 3px #c283fa;
+}
+
+/* Enunciat */
+
+#question #question-content {
+  --cut: 14px;
+  width: 100%;
+  min-height: 0;
+  margin: 20px 0 18px;
+  padding: clamp(18px, 2cqw, 28px);
+}
+
+#question-title {
+  font-size: clamp(26px, 3.6cqw, 48px);
+  line-height: 1.12;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Opcions de resposta */
+
+#question-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#question-options .answer {
+  --cut: 12px;
+  --fill: var(--lavender);
+  min-width: 0;
+  min-height: 72px;
+  height: auto;
+  gap: 13px;
+  padding: 14px 18px;
+  font-size: clamp(22px, 2.6cqw, 36px);
+  line-height: 1.12;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#question-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#question-options .letter {
+  width: clamp(34px, 3.5cqw, 48px);
+  height: clamp(34px, 3.5cqw, 48px);
+  border-width: 2px;
+  font-size: clamp(22px, 2.5cqw, 34px);
+}
+
+#question-options .answer-text {
+  flex: 1;
+  min-width: 0;
+  font-size: inherit;
+  line-height: inherit;
+  overflow-wrap: anywhere;
+}
+
+.selection-mark {
+  flex-shrink: 0;
+  width: 0.75em;
+  text-align: center;
+  visibility: hidden;
+}
+
+#question-options .answer:hover {
+  --fill: #f2e8ff;
+}
+
+#question-options .answer.is-selected {
+  --fill: var(--yellow);
+}
+
+#question-options .answer.is-selected .letter {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.answer.is-selected .selection-mark {
+  visibility: visible;
+}
+
+#question-options .answer:has(input:focus-visible)::before {
+  box-shadow: inset 0 0 0 4px #a01c69;
+}
+
+/* Missatge de selecció */
+
+.selection-hint {
+  min-height: 1.3em;
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: clamp(19px, 1.9cqw, 25px);
+  line-height: 1.2;
+}
+
+/* Anterior i següent */
+
+#question .question-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 14px 0 0;
+}
+
+#question .question-actions .pixel-button {
+  min-height: 52px;
+  width: 100%;
+  height: auto;
+  padding: 12px 16px 16px;
+  font-size: clamp(21px, 2.4cqw, 32px);
+  --cut: 12px;
+}
+
+#question .pixel-button:disabled {
+  --fill: #ded3e6;
+  color: #756181;
+  cursor: default;
+  filter: none;
+  translate: none;
+}
+
+#question .pixel-button:disabled::before {
+  box-shadow:
+    inset 0 3px #f0eaf4,
+    inset 0 -4px #c6b6d1;
+}
+
+/* Pantalla final */
+
+#results {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding-top: 24px;
+}
+
+#results .result-trophy {
+  height: clamp(100px, 12cqw, 170px);
+  margin: 0;
+}
+
+#results .result-trophy .trophy {
+  width: clamp(120px, 14cqw, 190px);
+  height: clamp(120px, 14cqw, 190px);
+  top: 0;
+}
+
+#results .ribbon {
+  max-width: 100%;
+  margin: 0;
+  padding: 10px 26px 16px;
+  font-size: clamp(30px, 3.8cqw, 52px);
+  line-height: 1.1;
+  --cut: 12px;
+  -webkit-text-stroke-width: clamp(2px, 0.4cqw, 5px);
+}
+
+.completion-card {
+  --fill: #fffaf5;
+  --cut: 14px;
+  width: min(100%, 880px);
+  padding: clamp(20px, 2.6cqw, 36px);
+  text-align: center;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+#completion-player {
+  margin-bottom: 9px;
+  font-size: clamp(27px, 3.2cqw, 44px);
+}
+
+#completion-detail {
+  font-size: clamp(23px, 2.5cqw, 34px);
+}
+
+.completion-message {
+  margin-top: 13px;
+  color: #653486;
+  font-size: clamp(20px, 2cqw, 28px);
+}
+
+#results .result-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin: 5px 0 0;
+}
+
+#results .result-actions .pixel-button {
+  height: auto;
+  min-height: 58px;
+  padding: 13px 15px 17px;
+  font-size: clamp(21px, 2.4cqw, 32px);
+  line-height: 1.1;
+  white-space: normal;
+  --cut: 12px;
+}
+
+/* Missatges de categories */
+
+.category-message {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: clamp(18px, 2cqw, 25px);
+  line-height: 1.15;
+}
+
+.category-message:empty {
+  display: none;
+}
+
+/* Adaptació a mòbil */
+
+@media (max-width: 760px) {
+  .game-window:has(#question:not([hidden])),
+  .game-window:has(#results:not([hidden])) {
+    min-height: calc(100svh - 30px);
+  }
+
+  .game-body:has(#question:not([hidden])),
+  .game-body:has(#results:not([hidden])) {
+    padding-top: 0;
+    padding-bottom: 15cqw;
+  }
+
+  #question {
+    padding-top: 18px;
+  }
+
+  .round-nav {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .round-nav .pixel-button {
+    padding-inline: 14px;
+    font-size: 20px;
+  }
+
+  #round-player {
+    font-size: 19px;
+  }
+
+  .round-category {
+    gap: 3px;
+    padding: 6px 13px 8px 5px;
+    font-size: 22px;
+  }
+
+  #question-count {
+    padding: 10px 12px 12px;
+    font-size: 20px;
+  }
+
+  #question #question-content {
+    margin-top: 18px;
+    padding: 20px 16px;
+  }
+
+  #question-title {
+    font-size: 27px;
+  }
+
+  #question-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #question-options .answer {
+    min-height: 62px;
+    padding: 13px 14px;
+    gap: 11px;
+    font-size: 23px;
+  }
+
+  #question .question-actions {
+    gap: 12px;
+  }
+
+  #question .question-actions .pixel-button {
+    font-size: 21px;
+    padding-inline: 10px;
+  }
+
+  #results {
+    gap: 20px;
+    padding-top: 28px;
+  }
+
+  #results .result-trophy {
+    height: 120px;
+  }
+
+  #results .result-trophy .trophy {
+    width: 145px;
+    height: 145px;
+  }
+
+  #results .ribbon {
+    padding: 13px 19px 17px;
+    font-size: 32px;
+  }
+
+  #results .result-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
