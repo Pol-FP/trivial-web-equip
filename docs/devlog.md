@@ -36,3 +36,47 @@ Hem establert les bases del projecte, definit les regles del joc,
 preparat les categories i les preguntes i desenvolupat tant la
 part visual com el codi de la pantalla d'inici i de selecció
 de categories.
+
+## Fase 2 – Desenvolupament del sistema de preguntes
+
+Durant aquesta segona fase hem continuat desenvolupant
+el joc, centrant-nos en el sistema de preguntes i en
+la documentació del projecte.
+
+### Desenvolupament Front-end
+
+- Disseny i creació de la pantalla de les preguntes.
+- Disseny de les opcions de resposta.
+- Creació de la barra de progrés de la partida.
+- Disseny de la pantalla de resultats.
+
+### Lògica del joc
+
+- Desenvolupament del sistema de preguntes.
+- Registre de les respostes seleccionades pel jugador.
+- Possibilitat d'avançar i retrocedir entre preguntes.
+- Càlcul del nombre de respostes correctes.
+- Visualització dels resultats de la partida.
+- Possibilitat de tornar a jugar.
+
+### Documentació
+
+- Creació i actualització del DevLog.
+- Documentació de l'estructura del projecte.
+- Explicació de la funció de cada fitxer i carpeta.
+- Documentació de les diferents branques de GitHub.
+
+### Organització i suport a l'equip
+
+En Pol ha estat donant suport als altres membres de
+l'equip, ajudant-los amb les seves tasques i encarregant-se
+de l'organització i el seguiment del projecte a GitHub.
+
+### Resum fase 2
+
+En aquesta segona fase hem avançat en el funcionament
+del joc, permetent respondre preguntes i consultar
+els resultats al final de la partida.
+
+També hem treballat en la documentació per facilitar
+la comprensió de l'estructura del projecte.
