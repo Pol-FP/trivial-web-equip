@@ -382,10 +382,15 @@
             <span id="question-category"></span>
           </div>
 
-          <p
-            id="question-count"
-            class="question-count pixel-panel"
-          ></p>
+          <div class="round-status">
+            <p id="question-count" class="question-count pixel-panel"></p>
+
+            <div id="round-timer" class="timer-chip pixel-panel" data-state="waiting">
+              <span>Temps</span>
+              <output id="time-remaining" aria-label="Segons restants">--</output>
+              <span aria-hidden="true">s</span>
+            </div>
+          </div>
         </div>
 
         <progress
@@ -395,6 +400,8 @@
           max="10"
           aria-label="Preguntes respostes"
         ></progress>
+
+        <p id="time-message" class="time-message" role="status" aria-live="polite"></p>
 
         <div
           id="question-content"
@@ -465,6 +472,25 @@
           <p id="completion-player"></p>
 
           <p id="completion-detail"></p>
+
+          <div class="results-grid" aria-label="Resultat de la partida">
+            <div class="points-card pixel-panel">
+              <span>Puntuació</span>
+              <strong><output id="result-score">—</output> <small>punts</small></strong>
+            </div>
+            <div class="stat-card pixel-panel">
+              <span>Encerts</span>
+              <strong><output id="result-correct">—</output></strong>
+            </div>
+            <div class="stat-card pixel-panel">
+              <span>Errors</span>
+              <strong><output id="result-wrong">—</output></strong>
+            </div>
+            <div class="stat-card pixel-panel">
+              <span>Sense resposta</span>
+              <strong><output id="result-unanswered">—</output></strong>
+            </div>
+          </div>
 
           <p class="completion-message">
             Gràcies per jugar a QuizParty!
