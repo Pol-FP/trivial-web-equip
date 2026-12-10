@@ -80,3 +80,28 @@ els resultats al final de la partida.
 
 També hem treballat en la documentació per facilitar
 la comprensió de l'estructura del projecte.
+
+## Fase 3 – Millora del funcionament del joc
+
+Durant aquesta tercera fase hem continuat desenvolupant el joc, centrant-nos en el temporitzador, el sistema de puntuació i la millora de la pantalla de resultats.
+
+### Desenvolupament Front-end
+
+- Incorporació d'un indicador del temps restant.
+- Disseny dels avisos quan s'esgota el temps.
+- Adaptació de les opcions de resposta i dels botons de navegació.
+- Millora de la pantalla de resultats per mostrar la puntuació, els encerts, els errors i les preguntes sense resposta.
+
+### Lògica del joc
+
+Pendent a completar 
+
+### Documentació
+
+- Actualització del DevLog.
+- Registre de les tasques realitzades i pendents.
+- Preparació del guió per al seguiment del projecte.
+
+### Resum fase 3
+
+En aquesta tercera fase hem avançat en el desenvolupament de la interfície, Queda pendent completar el back-end, integrar les noves funcionalitats.
